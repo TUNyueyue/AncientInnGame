@@ -1,0 +1,4 @@
+﻿id,name,iconPath,buyPrice,maxStore
+1,面粉,Assets/Art/食材/面粉.png,5,3
+2,猪肉,Assets/Art/食材/猪肉.png,10,2
+3,葱,Assets/Art/食材/葱.png,15,3
