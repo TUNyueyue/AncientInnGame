@@ -79,7 +79,7 @@ public class CSVImporter : EditorWindow
             int price = int.Parse(cols[3].Trim());
             float cookSeconds = float.Parse(cols[4].Trim());
             string iconPath = cols[5].Trim();
-            int unlockFame = int.Parse(cols[6].Trim());
+            int unlockMoney = int.Parse(cols[6].Trim());
             bool unlock = bool.Parse(cols[7].Trim());
             string recipeIdsStr = cols[8].Trim();
             string recipeCountsStr = cols[9].Trim();
@@ -134,7 +134,7 @@ public class CSVImporter : EditorWindow
             asset.price = price;
             asset.cookSeconds = cookSeconds;
             asset.icon = AssetDatabase.LoadAssetAtPath<Sprite>(iconPath);
-            asset.unlockFame = unlockFame;
+            asset.unlockMoney = unlockMoney;
             asset.unlock = unlock;
             asset.recipe = recipe;
             EditorUtility.SetDirty(asset);

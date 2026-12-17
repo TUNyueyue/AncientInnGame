@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6542187102988725464}
   - component: {fileID: 5915160733028112015}
   - component: {fileID: 5159636118934925233}
+  - component: {fileID: 1753957274994132435}
   m_Layer: 5
   m_HasEditorInfo: 1
   m_Name: RawImage
@@ -73,6 +74,25 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!114 &1753957274994132435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 615218896283167985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e5923d2bf663e245a8d5027dc2cc19d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleMultiplier: 1.1
+  growDuration: 0.6
+  shrinkDuration: 0.6
+  growEase: 6
+  shrinkEase: 4
+  useBounce: 0
+  verticalOnly: 0
 --- !u!1 &6194605254241333192
 GameObject:
   m_ObjectHideFlags: 0
@@ -294,7 +314,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -13676316, guid: 6e7d9e3398553bf4f9d36323e7244a92, type: 3}
+  m_Sprite: {fileID: -1935813087, guid: 4e93e73d6bbae4b46adbca27edf9d35d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

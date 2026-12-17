@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.scene
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
+    path: Assets/Scenes/StartScene.scene
+    guid: efb2284e0ec46dc49a2cfb1806c8c57c
+  - enabled: 1
     path: Assets/Scenes/MainScene.scene
     guid: c9bc1b9209ff85c40a8c614bb84ba020
   m_BuildProfiles: []

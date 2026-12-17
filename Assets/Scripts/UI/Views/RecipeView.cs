@@ -5,7 +5,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static System.Net.Mime.MediaTypeNames;
+
 
 public class RecipeView : BaseView<RecipePresenter>
 {
@@ -14,7 +14,7 @@ public class RecipeView : BaseView<RecipePresenter>
     [SerializeField] GameObject ingrePrefab;
     [SerializeField] Transform prefabTransform;
     [SerializeField] IngreCodexSO ingreCodex;
-    [SerializeField] DishCodexSO dishCodexToCopy;
+    DishCodexSO dishCodexToCopy;
     DishCodexSO dishCodex;
     [Header("制作UI")]
     [SerializeField] GameObject cookUI;
@@ -44,35 +44,52 @@ public class RecipeView : BaseView<RecipePresenter>
     List<Button> btns = new List<Button>();
     List<GameObject> ingres = new List<GameObject>();
 
-    public event Action<DishSO> OnCook;
+
+    Pot pot;
 
     void Awake()
     {
-        dishCodex = ScriptableObject.CreateInstance<DishCodexSO>();
-        dishCodex.dishes = new List<DishSO>();
-        foreach (var dish in dishCodexToCopy.dishes)
-        {
-            var copy = DeepCopySO(dish);
-            dishCodex.dishes.Add(copy);
-        }
+
+        //dishCodex = ScriptableObject.CreateInstance<DishCodexSO>();
+        //dishCodex.dishes = new List<DishSO>();
+        //foreach (var dish in dishCodexToCopy.dishes)
+        //{
+        //    var copy = DeepCopySO(dish);
+        //    dishCodex.dishes.Add(copy);
+        //}
         //因为有引用类型，所以必须深拷贝
+
     }
+
 
     void Start()
     {
         RefreshBtns();
-
-        cookBtn.onClick.AddListener(Cook);
+       
         cookBtn.onClick.AddListener(ShutCookUI);
         cookShutBtn.onClick.AddListener(ShutCookUI);
 
+
         unlockShutBtn.onClick.AddListener(ShutUnlockUI);
+        unlockShutBtn.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.click));
+    }
+
+    public void Bind(DishCodexSO dishCodex)
+    {
+        this.dishCodex = dishCodex;
     }
 
     public void InitUI()
-    { 
+    {
         cookUI.SetActive(false);
         unlockUI.SetActive(false);
+
+    }
+
+
+    public DishCodexSO ReturnDishes()
+    {
+        return dishCodex;
     }
 
     void RefreshBtns()
@@ -91,11 +108,12 @@ public class RecipeView : BaseView<RecipePresenter>
             Button button = Instantiate(btnPrefab, prefabTransform);
             btns.Add(button);
             button.GetComponentInChildren<TextMeshProUGUI>().text = dish._name;
-            button.GetComponentInChildren<RawImage>().texture= dish.icon.texture;
+            button.GetComponentInChildren<RawImage>().texture = dish.icon.texture;
             if (dish.unlock)
                 button.onClick.AddListener(() => OpenCookUI(dish));
             else
                 button.onClick.AddListener(() => OpenUnlockUI(dish));
+            button.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.click));
         }
 
 
@@ -103,37 +121,31 @@ public class RecipeView : BaseView<RecipePresenter>
         unlockBtn.onClick.AddListener(Unlock);
         unlockBtn.onClick.AddListener(ShutUnlockUI);
 
-    }
 
-    void Cook()
-    {
-        if (presenter.ConsumeIngre(currentDish.recipe))
-        {
-            menu.Exit();
-            OnCook.Invoke(currentDish);
-            Debug.Log("制作成功");
-        }
-        else
-        {
-            Debug.Log("材料不够");
-        }
     }
-
+    
 
     void Unlock()
     {
-        bool afford = presenter.ConsumeFame(currentDish.unlockFame);
+        bool afford = presenter.ConsumeMoney(currentDish.unlockMoney);
         if (afford)
         {
             var list = dishCodex.dishes;
             var target = list.FirstOrDefault(item => item.id == currentDish.id);
             target.unlock = true;
+            dishCodex.SaveUnlockStates();
             RefreshBtns();
-            Debug.Log("解锁成功");
+            //Debug.Log("解锁成功");
+
+
+            PopMgr.instance.Pop("解锁成功");
+            AudioPlayer.instance.Play(AudioSFX.unlock);
+
         }
         else
         {
-            Debug.Log("声誉值不够");
+            //Debug.Log("铜钱不够");
+            PopMgr.instance.Pop("铜钱不够");
         }
     }
 
@@ -142,7 +154,7 @@ public class RecipeView : BaseView<RecipePresenter>
     {
         foreach (var obj in ingres)
         {
-            Destroy(obj);       
+            Destroy(obj);
         }
         ingres.Clear();
 
@@ -156,9 +168,9 @@ public class RecipeView : BaseView<RecipePresenter>
 
         foreach (var item in currentDish.recipe)
         {
-            var ingre = Instantiate(ingrePrefab,cookIngreTrans);
+            var ingre = Instantiate(ingrePrefab, cookIngreTrans);
             TextMeshProUGUI[] tmps = ingre.GetComponentsInChildren<TextMeshProUGUI>();
-            tmps[0].text ="X"+item.count.ToString();
+            tmps[0].text = "X" + item.count.ToString();
             tmps[1].text = ingreCodex.FindIngreByID(item.id)._name;
             ingre.GetComponentInChildren<RawImage>().texture = ingreCodex.FindIngreByID(item.id).icon.texture;
             ingres.Add(ingre);
@@ -184,7 +196,7 @@ public class RecipeView : BaseView<RecipePresenter>
         unlockName.text = meta._name;
         unlockDescription.text = $"简介:{meta.description}";
         unlockPrice.text = $"售价:{meta.price}";
-        unlockReq.text = $"解锁条件:{meta.unlockFame}声誉";
+        unlockReq.text = $"解锁条件:{meta.unlockMoney}铜币";
         unlockIcon.texture = meta.icon.texture;
         currentDish = meta;
 
@@ -202,7 +214,7 @@ public class RecipeView : BaseView<RecipePresenter>
 
     void ShutUnlockUI()
     {
-       unlockUI.SetActive(false);
+        unlockUI.SetActive(false);
     }
 
     public static T DeepCopySO<T>(T original) where T : ScriptableObject

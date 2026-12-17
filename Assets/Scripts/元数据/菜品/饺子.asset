@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 787019bfc0998ea4b96e04357b1fb29f, type: 3}
+  m_Name: "\u997A\u5B50"
+  m_EditorClassIdentifier: 
+  id: 5
+  _name: "\u997A\u5B50"
+  description: "\u76AE\u8584\u9985\u8DB3"
+  price: 28
+  cookSeconds: 7
+  icon: {fileID: 21300000, guid: 1b648fa1c73993f44b931e738cf0ac75, type: 3}
+  recipe:
+  - id: 1
+    count: 1
+  - id: 6
+    count: 1
+  unlockMoney: 45
+  unlock: 0

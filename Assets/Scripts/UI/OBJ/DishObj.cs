@@ -1,5 +1,6 @@
+using DG.Tweening;
+using System;
 using System.Collections;
-using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -12,11 +13,13 @@ public class DishObj : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragH
     Transform originalParent;
     int siblingIndex;
     Canvas canvas;
+    Transform dishTrans;
 
     bool isReady; // 是否可拖拽
     Coroutine cookCoroutine;
 
     DishSO meta;
+    Action clear;
 
     void Start()
     {
@@ -26,9 +29,11 @@ public class DishObj : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragH
     }
 
     // 初始化（由外部调用，传入 DishSO）
-    public void Init(DishSO meta)
+    public void Init(DishSO meta,Action lay, Action clear, Transform dishTrans)
     {
+        this.clear = clear;
         this.meta = meta;
+        this.dishTrans = dishTrans;
         //GetComponentInChildren<TextMeshProUGUI>().text = meta._name;
         GetComponentInChildren<RawImage>().texture = meta.icon.texture;
         isReady = false;
@@ -37,12 +42,14 @@ public class DishObj : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragH
 
         // 开始计时（cookSeconds 为制作秒数）
         if (cookCoroutine != null) StopCoroutine(cookCoroutine);
-        cookCoroutine = StartCoroutine(CookTimer(meta.cookSeconds));
+        cookCoroutine = StartCoroutine(CookTimer(meta.cookSeconds,lay));
     }
 
-    IEnumerator CookTimer(float seconds)
+
+    IEnumerator CookTimer(float seconds, Action lay)
     {
         yield return new WaitForSeconds(seconds);
+        lay.Invoke();
         Ready();
     }
 
@@ -72,7 +79,7 @@ public class DishObj : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragH
         siblingIndex = transform.GetSiblingIndex();
 
         // 脱离布局，挂到 Canvas 根下
-        transform.SetParent(canvas.transform, true);
+        transform.SetParent(dishTrans.transform, true);
 
         GetComponent<Image>().enabled = false;
     }
@@ -94,9 +101,16 @@ public class DishObj : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragH
 
         if (hit != null)
         {
-            var guest = hit.GetComponent<Guest>();
-            guest.GetDish(meta);
-            Destroy(gameObject);
+            var feed = hit.GetComponent<Feedable>();
+            if (feed == null) return;
+
+            feed.GetDish(meta);
+            DOVirtual.DelayedCall(1f, () =>
+            {
+                clear.Invoke();
+            }).SetLink(gameObject);
+            AudioPlayer.instance.Play(AudioSFX.dish);
+            Destroy(gameObject,1.5f);
             return;
         }
 

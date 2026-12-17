@@ -1,3 +1,8 @@
-﻿id,name,description,price,cookSeconds,iconPath,unlockFame,unlock,recipeIds,recipeCounts
-1,胡饼,一般般,20,5,Assets/Art/菜谱/胡饼.png,0,TRUE,"1,2","1,1"
-2,面皮汤,非常香,50,10,Assets/Art/菜谱/面皮汤.png,20,FALSE,"1,3","1,1"
+﻿id,name,description,price,cookSeconds,iconPath,unlockMoney,unlock,recipeIds,recipeCounts
+1,胡饼,一般般,20,5,Assets/Art/菜谱/胡饼.png,0,TRUE,1,1
+2,水晶龙凤糕,晶莹软糯,50,10,Assets/Art/菜谱/水晶龙凤糕.png,80,FALSE,"1,2","2,1"
+3,酥山,入口即化,120,18,Assets/Art/菜谱/酥山.png,150,FALSE,"2,3,4","2,3,2"
+4,葱醋鸡,软嫩入味,136,22,Assets/Art/菜谱/葱醋鸡.png,220,FALSE,"5,6","1,2"
+5,饺子,皮薄馅足,28,14,Assets/Art/菜谱/饺子.png,45,FALSE,"1,6","1,1"
+6,葡萄酒,果香清甜,65,5,Assets/Art/菜谱/葡萄酒.png,100,FALSE,7,6
+7,米酒,醇厚微甜,25,5,Assets/Art/菜谱/米酒.png,70,FALSE,8,6

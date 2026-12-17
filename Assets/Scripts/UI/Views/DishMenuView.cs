@@ -8,23 +8,22 @@ public class DishMenuView : MonoBehaviour
 {
     [SerializeField] Button recipeBtn;
     [SerializeField] GameObject recipeUI;
-    [SerializeField] Button ingreBtn;
-    [SerializeField] GameObject ingreUI;
+
     [SerializeField] Button wareBtn;
     [SerializeField] GameObject wareUI;
 
     [SerializeField] Button shutBtn;
     [SerializeField] GameObject shadow;
 
-
-
+  
     void Start()
     {
         recipeBtn.onClick.AddListener(() => ShowUI(recipeUI, recipeBtn));
-        ingreBtn.onClick.AddListener(() => ShowUI(ingreUI, ingreBtn));
+        recipeBtn.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.click));
         wareBtn.onClick.AddListener(() => ShowUI(wareUI, wareBtn));
-
+        wareBtn.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.click));
         shutBtn.onClick.AddListener(Exit);
+        shutBtn.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.click));
     }
 
     public void Init()
@@ -52,9 +51,7 @@ public class DishMenuView : MonoBehaviour
         recipeUI.SetActive(false);
         recipeUI.GetComponent<RecipeView>().InitUI();
         recipeBtn.GetComponentInChildren<Image>().enabled = false;
-        ingreUI.SetActive(false);
-        ingreUI.GetComponent<IngreView>().InitUI();
-        ingreBtn.GetComponentInChildren<Image>().enabled = false;
+        
         wareUI.SetActive(false);
         wareUI.GetComponent<WareView>().InitUI();
         wareBtn.GetComponentInChildren<Image>().enabled = false;

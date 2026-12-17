@@ -35,11 +35,14 @@ public class WarePresenter : BasePresenter<WarehouseModel, WareView>
 
     public void AddMoney(int num) => playerModel.AddMoney(num);
 
-    public void Remove(Ingredient ingredient, int num) => model.Remove(ingredient, num);
+    
 
     public void Sell(Ingredient ingredient, int num)
     {
         AddMoney(ingredient.SellPrice * num);
-        Remove(ingredient, num);
+        model.Sell(ingredient, num);
     }
+
+    public void AddIngre(Ingredient ingredient,int num) => model.Add(ingredient,num);
+    public void AddIngre(Ingredient ingredient) => model.Add(ingredient);
 }

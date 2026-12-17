@@ -104,3 +104,17 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Unity Version Control (Plastic SCM) workspace metadata
+/.plastic/
+
+# Editor plugin / tooling local state
+.com-unity-codely.json
+.idea/
+.vscode/
+*.DotSettings
+
+# OS junk files
+.DS_Store
+Thumbs.db
+desktop.ini

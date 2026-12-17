@@ -12,7 +12,7 @@ public class DishSO : ScriptableObject
     public float cookSeconds;
     public Sprite icon;
     public List<RequireIngre> recipe;
-    public int unlockFame;
+    public int unlockMoney;
     public bool unlock;
 
 }

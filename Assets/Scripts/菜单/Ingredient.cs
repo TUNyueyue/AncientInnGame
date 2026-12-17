@@ -50,6 +50,22 @@ public class Ingredient
         this.quality = quality;
         this.expiry = expiry;
     }
+    public Ingredient(IngredientSO metaIngre, int expiry)
+    {
+        this.metaIngre = metaIngre;
+        this.expiry = expiry;
+
+        if (expiry == 0)
+        {
+            quality = IngreQuality.Spoiled;
+            return;
+        }
+        int line = metaIngre.maxStore / 2;
+        if (expiry > line)
+            quality = IngreQuality.Fresh;
+        else quality = IngreQuality.NearExp;
+        
+    }
 
     public Ingredient(IngredientSO metaIngre, IngreQuality quality)
     {
@@ -63,9 +79,10 @@ public class Ingredient
         quality = IngreQuality.Fresh;
         expiry = metaIngre.maxStore;
     }
+   
     public Ingredient Clone()
     {
-        return new Ingredient(metaIngre, quality);
+        return new Ingredient(metaIngre, quality,expiry);
     }
 
 

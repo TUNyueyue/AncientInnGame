@@ -5,9 +5,11 @@ using UnityEngine;
 public class TimePresenter : BasePresenter<TimeModel, TimeView>
 {
     WarehouseModel wareModel;
+
     public TimePresenter(TimeModel model, WarehouseModel wareModel, TimeView view) : base(model, view)
     {
         this.wareModel = wareModel;
+
     }
 
     protected override void Refresh()

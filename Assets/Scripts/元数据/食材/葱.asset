@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37b2c7b2d1431f84b85054816528fcf7, type: 3}
   m_Name: "\u8471"
   m_EditorClassIdentifier: 
-  id: 3
+  id: 5
   _name: "\u8471"
-  icon: {fileID: 21300000, guid: 495545aea4a163340adf428d61752277, type: 3}
-  buyPrice: 15
-  maxStore: 3
+  icon: {fileID: 21300000, guid: da41714001048b14fbc94a7d0443e21e, type: 3}
+  buyPrice: 2
+  maxStore: 2

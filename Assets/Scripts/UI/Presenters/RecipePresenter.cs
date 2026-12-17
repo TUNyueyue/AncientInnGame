@@ -15,7 +15,7 @@ public class RecipePresenter : BasePresenter<WarehouseModel, RecipeView>
         
     }
 
-    public bool ConsumeFame(int num) => playerModel.ConsumeFame(num);
+    public bool ConsumeMoney(int num) => playerModel.ConsumeMoney(num);
 
     public bool ConsumeIngre(List<RequireIngre> requires)
     {

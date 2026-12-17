@@ -1,4 +1,9 @@
 ﻿id,name,iconPath,buyPrice,maxStore
-1,面粉,Assets/Art/食材/面粉.png,5,3
-2,猪肉,Assets/Art/食材/猪肉.png,10,2
-3,葱,Assets/Art/食材/葱.png,15,3
+1,面粉,Assets/Art/食材/面粉.png,4,8
+2,无花果,Assets/Art/食材/无花果.png,5,2
+3,牛酥油,Assets/Art/食材/牛酥油.png,12,10
+4,冰,Assets/Art/食材/冰.png,20,1
+5,葱,Assets/Art/食材/葱.png,2,2
+6,鸡肉,Assets/Art/食材/鸡肉.png,18,1
+7,葡萄,Assets/Art/食材/葡萄.png,8,3
+8,米,Assets/Art/食材/米.png,3,15

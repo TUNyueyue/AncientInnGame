@@ -36,10 +36,10 @@ public class IngrePresenter : BasePresenter<WarehouseModel, IngreView>
     public bool Add(Ingredient ingredient) => model.Add(ingredient);
     public bool Add(Ingredient ingredient,int num) => model.Add(ingredient,num);
 
-    public int GetTotalMoney() { return playerModel.money; }
+    public int GetTotalMoney() { return playerModel.Money; }
     public bool? Purchase(Ingredient ingredient,int num)
     {
-        if (playerModel.money < ingredient.metaIngre.buyPrice * num) return false;
+        if (playerModel.Money < ingredient.metaIngre.buyPrice * num) return false;
 
         if (model.CheckFull(num)) return null;
 
@@ -47,4 +47,7 @@ public class IngrePresenter : BasePresenter<WarehouseModel, IngreView>
         Add(ingredient,num);      
         return true;
     }
+
+    public int CheckStock(int id) => model.GetStock(id);
+ 
 }

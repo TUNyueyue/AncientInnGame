@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
+
 
 public class WareView : BaseView<WarePresenter>
 {
-    [SerializeField] IngreCodexSO codex;
+
     [SerializeField] Button btnPrefab;
     [SerializeField] Transform prefabTransform;
     List<Button> ingreBtns = new List<Button>();
@@ -36,20 +36,29 @@ public class WareView : BaseView<WarePresenter>
     {
         sellBtn.onClick.AddListener(Sell);
         sellBtn.onClick.AddListener(ShutSellUI);
+        sellBtn.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.click));
+
         shutBtn.onClick.AddListener(ShutSellUI);
+        shutBtn.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.click));
 
         MySlider.ResetSlider(sellSlider);
         sellSlider.maxValue = maxSellNum;
         sellSlider.onValueChanged.AddListener(UpdateSlider);
         addBtn.onClick.AddListener(() => MySlider.IncSlider(sellSlider));
+        addBtn.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.click));
         subBtn.onClick.AddListener(() => MySlider.DecSlider(sellSlider));
-        
+        subBtn.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.click));
+
         presenter.Init();
     }
+
+   
+
 
     public void InitUI()
     {
         sellUI.SetActive(false);
+        MySlider.ResetSlider(sellSlider);
     }
 
     public void UpdateSlider(float value)
@@ -102,6 +111,7 @@ public class WareView : BaseView<WarePresenter>
             int localCount = count;
             Ingredient localIngre = current;
             button.onClick.AddListener(() => OpenIngreUI(localIngre, localCount));
+            button.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.click));
             ingreBtns.Add(button);
 
         }

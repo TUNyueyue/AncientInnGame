@@ -222,6 +222,7 @@ GameObject:
   - component: {fileID: 4468470013754118750}
   - component: {fileID: 8031872861260379141}
   - component: {fileID: 3435298194293327944}
+  - component: {fileID: 1418946796622617172}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Button
@@ -279,7 +280,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1889922581, guid: eda3f658366f5da4b983a4d60bf21ccd, type: 3}
+  m_Sprite: {fileID: -1606481458, guid: a3fdeb61879cc1148b1ec9747dc3a523, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -333,3 +334,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1418946796622617172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8390067418167320165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b53fd8c8757a8514fa8c0eb1be648cac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pressScale: 0.9
+  pressDuration: 0.1
+  releaseDuration: 0.3
+  releaseEase: 27

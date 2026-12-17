@@ -10,6 +10,30 @@ public class DishCodexSO : ScriptableObject
 {
     public List<DishSO> dishes = new List<DishSO>();
 
+    const string KEY_PREFIX = "dish_unlock_";
+
+    // 存：把当前所有 dish 的 unlock 状态写进 PlayerPrefs
+    public void SaveUnlockStates()
+    {
+        foreach (var dish in dishes)
+        {
+            PlayerPrefs.SetInt(KEY_PREFIX + dish.id, dish.unlock ? 1 : 0);
+        }
+        PlayerPrefs.Save();
+    }
+
+    // 读：从 PlayerPrefs 恢复每个 dish 的 unlock
+    public void LoadUnlockStates()
+    {
+        foreach (var dish in dishes)
+        {
+            // 没存过就用 dish 自身的默认值
+            int def = dish.unlock ? 1 : 0;
+            dish.unlock = PlayerPrefs.GetInt(KEY_PREFIX + dish.id, def) == 1;
+        }
+    }
+
+
 #if UNITY_EDITOR
     public void LoadAllDishes()
     {

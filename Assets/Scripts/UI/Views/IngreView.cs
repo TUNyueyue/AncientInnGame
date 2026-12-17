@@ -14,6 +14,7 @@ public class IngreView : BaseView<IngrePresenter>
     [SerializeField] TextMeshProUGUI purName;
     [SerializeField] TextMeshProUGUI purStore;
     [SerializeField] TextMeshProUGUI purPrice;
+    [SerializeField] TextMeshProUGUI stock;
     [SerializeField] RawImage purIcon;
     [SerializeField] Button purBtn;
     [SerializeField] Button shutBtn;
@@ -26,6 +27,8 @@ public class IngreView : BaseView<IngrePresenter>
     [SerializeField] int maxPurNum;
     IngredientSO currentIngre;
 
+    WarehouseModel wareModel;
+
     //通过事件转发给P的两个数据，一个是buyPrice,一个是数量
     //P直接调用playerModel的Consume、wareModel的AddIngre
 
@@ -35,7 +38,9 @@ public class IngreView : BaseView<IngrePresenter>
         purSlider.maxValue = maxPurNum;
         purSlider.onValueChanged.AddListener(UpdateSlider);
         addBtn.onClick.AddListener(() => MySlider.IncSlider(purSlider));
+        addBtn.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.click));
         subBtn.onClick.AddListener(() => MySlider.DecSlider(purSlider));
+        subBtn.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.click));
 
         for (int i = 0; i < codex.ingredients.Count; i++)
         {
@@ -47,13 +52,17 @@ public class IngreView : BaseView<IngrePresenter>
             button.onClick.AddListener(() => OpenPurchaseUI(codex.ingredients[index]));
             //button.onClick.AddListener(() => UpdateSlider(purSlider.value));
             //逻辑重复了
+            button.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.click));
         }
         purBtn.onClick.AddListener(Purchase);
         purBtn.onClick.AddListener(ShutPurchaseUI);
-        shutBtn.onClick.AddListener(ShutPurchaseUI);
+        purBtn.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.coin));
 
+        shutBtn.onClick.AddListener(ShutPurchaseUI);
+        shutBtn.onClick.AddListener(() => AudioPlayer.instance.Play(AudioSFX.click));
 
     }
+
 
     public void InitUI()
     {
@@ -72,14 +81,21 @@ public class IngreView : BaseView<IngrePresenter>
     {
         if ((int)purSlider.value == 0)
         {
-            Debug.Log("钱不够");
+            //Debug.Log("钱不够");
+            PopMgr.instance.Pop("铜钱不够");
             return;
         }
 
         bool? afford = presenter.Purchase(new Ingredient(currentIngre), (int)purSlider.value);
-        if (afford == false) Debug.Log("钱不够");
-        else if (afford == null) Debug.Log("仓库满了");
-        else Debug.Log("购买成功");
+        if (afford == false)
+            PopMgr.instance.Pop("铜钱不够");
+            //Debug.Log("钱不够");
+        else if (afford == null)
+            //Debug.Log("仓库满了");
+            PopMgr.instance.Pop("仓库满了");
+        else
+            //Debug.Log("购买成功");
+            PopMgr.instance.Pop("购买成功");
         MySlider.ResetSlider(purSlider);
     }
 
@@ -89,6 +105,7 @@ public class IngreView : BaseView<IngrePresenter>
         purName.text = meta._name;
         purStore.text = $"储存时间:{meta.maxStore}天";
         purPrice.text = $"购价:{meta.buyPrice}";
+        stock.text = $"存量:{presenter.CheckStock(meta.id)}";
         purIcon.texture = meta.icon.texture;
         currentIngre = meta;
 

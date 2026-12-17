@@ -11,8 +11,8 @@ TagManager:
   - Guest
   - Water
   - UI
-  - 
-  - 
+  - Ground
+  - Coin
   - 
   - 
   - 
@@ -40,4 +40,16 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Ground
+    uniqueID: 472290901
+    locked: 0
+  - name: Guest
+    uniqueID: 1803044275
+    locked: 0
+  - name: Table
+    uniqueID: 2269122777
+    locked: 0
+  - name: UI
+    uniqueID: 2229170951
     locked: 0

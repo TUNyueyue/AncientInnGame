@@ -14,4 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dishes:
   - {fileID: 11400000, guid: 12df2da22b0ea2d4398be8a9da0d4fb7, type: 2}
-  - {fileID: 11400000, guid: 2812a6042d139394d821028ccb57a9b5, type: 2}
+  - {fileID: 11400000, guid: 5451fce6121e51e4a9bc35e99cd2adc3, type: 2}
+  - {fileID: 11400000, guid: 8fd1fa2fc3d06a9418a318bfa3daa428, type: 2}
+  - {fileID: 11400000, guid: 996a71ca30b9a6540842cd08d9b5aa07, type: 2}
+  - {fileID: 11400000, guid: f652f2f10ef42bc4e9f3e09f095ba01f, type: 2}
+  - {fileID: 11400000, guid: 8b50b6296bb4dd149a3b732a3fd335b2, type: 2}
+  - {fileID: 11400000, guid: 5340769981be70e40821a2216cfee732, type: 2}

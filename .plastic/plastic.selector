@@ -1,4 +1,0 @@
-repository "小学期游戏开发@tj_tooyswtz_163_com@cloud.cn"
-  path "/"
-    br "/main"
-    co "/main"

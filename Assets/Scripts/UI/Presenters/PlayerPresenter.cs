@@ -11,6 +11,6 @@ public class PlayerPresenter : BasePresenter<PlayerModel, PlayerView>
 
     protected override void Refresh()
     {
-        view.UpdateUI(model.money,model.fame);
+        view.UpdateUI(model.Money,model.Fame);
     }
 }

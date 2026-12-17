@@ -1,24 +1,41 @@
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
+using System;
 using UnityEngine;
-using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
+
 
 public class PassView : MonoBehaviour
 {
     [SerializeField] DishObj dishPrefab;
     [SerializeField] Transform prefabTransform;
-    [SerializeField] RecipeView cookUI;
-    void Start()
+    [SerializeField] Transform dishTransform;
+    Animator anim;
+
+    public static PassView instance;
+    void Awake()
     {
-        cookUI.OnCook += AddDish;
+        if (instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        instance = this;
+        anim = GetComponent<Animator>();
     }
 
-    void AddDish(DishSO meta)
+    public void ShutUI()
     {
-        DishObj dish = Instantiate(dishPrefab,prefabTransform);
-        dish.Init(meta);
+        anim.SetTrigger("shut");
     
     }
+    public void OpenUI()
+    {
+        anim.SetTrigger("open");
+
+    }
+    public void AddDish(DishSO meta,Action lay,Action clear)
+    {
+        DishObj dish = Instantiate(dishPrefab,prefabTransform);
+        dish.Init(meta,lay,clear,dishTransform);       
+    }
+ 
 
 }
